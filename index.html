@@ -356,10 +356,11 @@
       <!-- Unboxed per Noal, homepage-unbox-sections: both headings + bodies below are
            now always-visible, no click-to-expand; outer .lime-glow-cell box removed. -->
       <div id="hn-details">
-        <div class="sec-bar"><h2 class="hn-heading"><span class="hn-heading-label">Today's Harbor Weather</span></h2></div>
+        <div class="sec-bar"><h2 class="hn-heading"><span class="hn-heading-label">Most recent harbor read on this site</span></h2></div>
         <div class="sec-body">
           <div class="hn-report-plain">
-            <p class="hn-stale-note" data-i18n="hn_stale" hidden>Showing the most recent completed harbor read — live market data may be newer.</p>
+            <p class="hn-live-pointer">The current Harbor Now is published each trading evening on the main Lime Signalworks site: <a href="https://www.limesignalworks.com/harbor-now/">www.limesignalworks.com/harbor-now/</a>.</p>
+            <p class="hn-stale-note" data-i18n="hn_stale" hidden>The edition below is the last one published on this site, from Tuesday, September 29, 2026. For the current report, use the main-site link above.</p>
             <p class="hn-asof">As of close &middot; <time datetime="2026-09-29">Tuesday, September 29, 2026</time> &middot; for the session of Sep 30, 2026</p>
             <p class="hn-weather">Market weather: <strong>UNAVAILABLE</strong>. Posture: <strong>protect optionality &mdash; no chase</strong>. QQQ was the only tracked fund up; SPY, DIA, and IWM declined, while VIX eased slightly to 16.04.</p>
             <div class="hn-body"><p>Snapshot: SPY at $764.30 (-0.17%), QQQ at $737.98 (+0.20%), DIA at $512.88 (-0.22%), and IWM at $279.05 (-0.35%). QQQ was the only tracked fund higher; IWM lagged most. All four remain below their 52-week highs: $779.37 for SPY, $748.65 for QQQ, $546.75 for DIA, and $305.18 for IWM. The VIX is 16.04, down 0.19% (-0.03 points), a slight easing. Carnival Corporation and CarMax are marked reported today; Micron Technology is scheduled for tomorrow.</p><p><a href="harbor-now/archive/2026-09-29.html">Read the full Harbor Now &rarr;</a></p></div>
@@ -542,18 +543,14 @@
 })();
 </script>
 <script>
-/* Harbor freshness guard. Locked per Noal 2026-07-23 — automates the two
- * on-page date displays (section heading + "As of close" line) so they
- * reflect the visitor's real "today" instead of a hand-typed date going
- * stale. The static markup is honest by default — it labels the read
- * "Most recent harbor read" and dates it to the machine-readable
- * data-harbor-asof close date, so a no-JS viewer never sees a false "today"
- * claim. When the read is genuinely fresh relative to the viewer's own clock
- * (within ~4 business days, tolerating weekends), we upgrade the label to
- * "Today's harbor" and stamp it with the live date. When it is stale, we keep
- * the honest label and reveal a muted stale-data notice. Real data is never
- * altered — only the framing around it. Do not remove without Noal confirming
- * directly. */
+/* Harbor freshness guard. Locked per Noal 2026-07-23 — the static markup
+ * is the honest label ("Most recent harbor read on this site") and dates the
+ * edition to data-harbor-asof, so a no-JS viewer never sees a false "today"
+ * claim. The current Harbor Now is on the main site, so this heading is not
+ * upgraded to a today claim. When the edition is older than ~4 business days
+ * (weekends tolerated), we reveal the muted notice. Real data is never
+ * altered — only whether that notice is shown. Do not remove without Noal
+ * confirming directly. */
 (function(){
   var sec = document.getElementById('harbor-now');
   if(!sec) return;
@@ -574,23 +571,8 @@
   var businessGap = calGap - weekend;
   var FRESH_MAX_BUSINESS_DAYS = 4;
   var fresh = calGap < 0 || businessGap <= FRESH_MAX_BUSINESS_DAYS;
-  var label = sec.querySelector('.hn-heading-label');
-  var dateEl = sec.querySelector('.hn-heading-date');
   var note = sec.querySelector('.hn-stale-note');
-  if(fresh){
-    if(label) label.textContent = 'Today\u2019s harbor';
-    if(dateEl){
-      try {
-        dateEl.textContent = now.toLocaleDateString('en-US', {weekday:'long', month:'long', day:'numeric', year:'numeric'});
-      } catch(e){}
-      var iso = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0') + '-' + String(now.getDate()).padStart(2,'0');
-      dateEl.setAttribute('datetime', iso);
-    }
-    if(note) note.hidden = true;
-  } else {
-    if(label) label.textContent = 'Most recent harbor read';
-    if(note) note.hidden = false;
-  }
+  if(note) note.hidden = fresh;
 })();
 </script>
 

@@ -18,8 +18,7 @@
 .hdr-tools { display: flex; align-items: stretch; gap: var(--space-6, 1.5rem); }
 .icon-btn-pair { display: flex; align-items: stretch; gap: var(--space-2, 0.5rem); }
 
-/* Click toast: shown once the reader clicks the CTA, so "coming soon" is
- * disclosed after the click, not printed on the button itself. */
+/* Click toast shell. Public copy does not use a post-click caveat. */
 .cta-toast {
   position: fixed; left: 50%; top: 18px; transform: translate(-50%, -140%);
   z-index: 80; background: var(--color-surface, #14261c); color: var(--color-text, #eef5ee);

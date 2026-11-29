@@ -156,9 +156,9 @@ footer a{color:var(--color-text-muted);text-decoration:none;border-bottom:1px so
      wraps onto two lines, matching the presence pills' 2-line height.
      Words unchanged -- only the box width and wrapping changed. Per
      Noal, 2026-07-19. */
-  /* Buy Rosie Now button stacked under the Live Demo CTA, per Noal
-     2026-07-19: same width/height as the demo button, "coming soon" on
-     click (no product link yet). Shared sizing rule below covers both. */
+  /* Buy Rosie Now sits with the Live Demo CTA, per Noal
+     2026-07-19: same width/height as the demo button.
+     Shared sizing rule below covers both. */
 
   /* Matched to the Anchor Point pill's look, per Noal 2026-07-19: same
      font (display serif, 700 weight), all caps, same border/color/hover
@@ -263,15 +263,11 @@ footer a{color:var(--color-text-muted);text-decoration:none;border-bottom:1px so
       <!-- Rosie x IBKR live demo CTA -- per Noal's instruction (2026-07-18):
            explicitly NOT the gated "Take me right to Rosie Interactive now"
            button, no IB affiliate/confirmation hash referenced here, safe to
-           show. Date is a placeholder ("coming soon") until Noal gives an
-           actual date; links to the existing Rosie AI Trading Assistant
+           show. Links to the existing Rosie AI Trading Assistant
            preview rather than any IB-specific/gated URL. -->
       <a class="ibkr-demo-cta" href="https://limesignalworks.pplx.app" target="_blank" rel="noopener">Rosie Live</a>
-      <!-- Buy Rosie Now -- placeholder CTA, per Noal 2026-07-19. No
-           product/checkout link yet, so this is a <button> (not a link):
-           clicking it just tells the reader "Coming soon" and reverts,
-           nothing to navigate to yet. -->
-      <button type="button" class="buy-rosie-cta" id="buy-rosie-btn">Buy Rosie</button>
+      <!-- Buy Rosie links to the evaluation section on the main Lime Signalworks site. -->
+      <a class="buy-rosie-cta" id="buy-rosie-btn" href="https://www.limesignalworks.com/#evaluation">Buy Rosie</a>
     </div>
   </div>
 </header>
